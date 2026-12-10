@@ -54,3 +54,13 @@ Mean APFDc, authors / mine, and rank within each dataset version (authors / mine
 ## Why the other numbers move
 
 `eval_tcp.py` creates one `random.Random(10)` and `eval_main.py` splits the runs over one worker per CPU (`mp.Pool(mp.cpu_count())`). Every worker starts from the same random state, so the random tie-breaks each run gets depend on the number of CPUs. On a 4-CPU machine the same steps gave 16 of 18 within 0.01 and the same ranking on all three versions. The authors' numbers come from their own machine, so random tie-breaks cannot be reproduced exactly.
+## Which experiments were reproduced
+
+| Dataset version | Reproduced (within 0.01) | Not reproduced |
+|---|---|---|
+| LRTS-All | all 6, same ranking | none |
+| LRTS-DeConf | 5 of 6 | Random |
+| LRTS-FirstFail | 4 of 6 | Random, MostFail |
+
+The misses come from random tie-breaks, which depend on the CPU count (see above).
+The ranking differs only where the authors' own values were within 0.006 of each other.

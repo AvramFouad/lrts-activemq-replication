@@ -55,6 +55,9 @@ def eval_tcp_on_build(project, tcp, pr_name, build_id, stage_id, index,
             results[f"seed_{seed}"] = metric_values
     else:
         tests = construct_testrun_objects(project, pr_name, build_id, stage_id)
+        # replication: remove filtered failures before scoring, as for use_ordered_tests
+        filtered_fails, filtered_trans = eval_utils.load_filter_tests(
+            project, pr_name, build_id, stage_id, filters)
         # setup tcp runner
         tcp_runner = eval_tcp.TestPrioritization(
             tests=tests,
@@ -71,7 +74,8 @@ def eval_tcp_on_build(project, tcp, pr_name, build_id, stage_id, index,
             if save_ordered_tests:
                 eval_utils.save_ordered_tests(
                     ordered_tests, project, pr_name, build_id, stage_id, tcp, seed)
-            metric_values = eval_metric.compute_metrics(ordered_tests)
+            metric_values = eval_metric.compute_metrics(
+                ordered_tests, filtered_fails, filtered_trans)
             results[f"seed_{seed}"] = metric_values
     # logging
     if index % 1000 == 0:

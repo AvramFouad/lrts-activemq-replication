@@ -162,6 +162,9 @@ EVAL_TCPS += ["cbt_" + x for x in BASIC_TCPS if x not in [RANDOM_TCP, QTF_TCP] +
 # cost-cognizant hybrid, score * failure count / time TCP
 EVAL_TCPS += ["hcbt_" + x for x in BASIC_TCPS if x not in [RANDOM_TCP, FC_TCP, QTF_TCP] + RL_TCPS]
 
+# replication: only the six non-learning techniques
+EVAL_TCPS = [QTF_TCP, QTF_AVG_TCP, LF_TCP, FC_TCP, "cbt_" + LF_TCP, RANDOM_TCP]
+
 
 METRIC_NAMES = [
     "APFD_sameBug",

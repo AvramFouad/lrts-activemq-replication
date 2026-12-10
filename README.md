@@ -1,3 +1,5 @@
+**Replication of LRTS on ActiveMQ (course project): see [REPLICATION.md](REPLICATION.md). The original README follows.**
+
 # Artifact for "Revisiting Test-Case Prioritization on Long-Running Test Suites" (ISSTA 2024)
 
 
